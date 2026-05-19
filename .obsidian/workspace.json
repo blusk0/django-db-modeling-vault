@@ -1,0 +1,215 @@
+{
+  "main": {
+    "id": "3d2809bfbdbf9441",
+    "type": "split",
+    "children": [
+      {
+        "id": "5815cd6eff39583c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "75a91f1951a7e260",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01-Foundations/01-Normalization.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01-Normalization"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e70948a6e3f32ae5",
+    "type": "split",
+    "children": [
+      {
+        "id": "5933deee8783ba6a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2c192b1f029db94e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "adebed7c92ce9ccd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "721235f2ade06150",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "c58515c5b5ec3191",
+    "type": "split",
+    "children": [
+      {
+        "id": "6325f96d33dcaa4e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d80ce09db6abc152",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "01-Foundations/01-Normalization.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 01-Normalization"
+            }
+          },
+          {
+            "id": "88beb1b161ef877d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "01-Foundations/01-Normalization.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 01-Normalization"
+            }
+          },
+          {
+            "id": "0e62d88ec5127298",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "acbe67eed201f8d9",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "90bbaef6eecae23c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "01-Foundations/01-Normalization.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 01-Normalization"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "75a91f1951a7e260",
+  "lastOpenFiles": [
+    "05-Databases/01-PostgreSQL-Deep-Dive.md",
+    "02-Django-ORM/02-Relationships.md",
+    "02-Django-ORM/01-Fields-and-Types.md",
+    "02-Django-ORM/00-ORM-Overview.md",
+    "01-Foundations/02-Primary-Keys.md",
+    "01-Foundations/01-Normalization.md",
+    "01-Foundations/00-Why-Modeling-Matters.md",
+    "05-Databases/04-Choosing-a-Backend.md",
+    "05-Databases/03-SQL-Server-Caveats.md",
+    "05-Databases/02-PostgreSQL-Django-Specific.md",
+    "04-Data-Access-Layer/05-Team-Recommendation.md",
+    "04-Data-Access-Layer/04-Repository-Pattern.md",
+    "04-Data-Access-Layer/03-Services-Layer.md",
+    "04-Data-Access-Layer/02-Custom-QuerySets-and-Managers.md",
+    "04-Data-Access-Layer/01-Fat-Models.md",
+    "03-Migrations/05-Common-Pitfalls.md",
+    "03-Migrations/04-Squashing-and-Cleanup.md",
+    "03-Migrations/03-Zero-Downtime-Patterns.md",
+    "03-Migrations/02-Data-Migrations.md",
+    "03-Migrations/01-Workflow.md",
+    "02-Django-ORM/06-Transactions.md",
+    "02-Django-ORM/05-Query-Performance.md",
+    "02-Django-ORM/04-Managers-and-QuerySets.md",
+    "02-Django-ORM/03-Meta-Options.md",
+    "01-Foundations/05-Constraints.md",
+    "01-Foundations/04-Indexes.md"
+  ]
+}
