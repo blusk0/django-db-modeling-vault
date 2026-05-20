@@ -9,14 +9,15 @@
 - Notes are numbered for linear reading, but liberally cross-link — follow the `[[wikilinks]]`.
 - Code targets **Django 5.x** and **Python 3.12+**.
 
-## Five pillars (plus a worked example)
+## Five pillars (plus DB-first and worked examples)
 
 1. **Foundations** — Normalization, keys, indexes, constraints. The RDBMS concepts that the ORM is hiding from you.
 2. **Django ORM** — How Django maps classes to tables, and the idiomatic ways to ask questions of your data.
 3. **Migrations** — How schema evolves. Where teams get burned.
 4. **Data Access Layer** — How business logic, queries, and persistence are organized. Opinionated.
 5. **Databases** — PostgreSQL as the recommended production backend, with caveats for SQL Server (which is *not* officially supported by Django core).
-6. **End-to-end example** — Three models, a migration, and CRUD in the shell. The "just show me the code" reference.
+6. **DB-First** — Adopting an existing database with `inspectdb`, cleaning up the generated models, taking ownership.
+7. **End-to-end examples** — Model-first (three models, a migration, CRUD) and DB-first cheatsheet. The "just show me the code" references.
 
 ## Conventions in this vault
 
@@ -33,4 +34,6 @@
 - [[03-Migrations/03-Zero-Downtime-Patterns|Zero-downtime migrations]]
 - [[05-Databases/01-PostgreSQL-Deep-Dive|PostgreSQL deep-dive]]
 - [[05-Databases/03-SQL-Server-Caveats|SQL Server caveats]]
-- [[06-End-to-End-Example/00-End-to-End-Example|End-to-end example — models, migration, CRUD]]
+- [[06-DB-First/00-DB-First-Overview|DB-first — adopting an existing database]]
+- [[07-End-to-End-Example/00-End-to-End-Example|End-to-end example — models, migration, CRUD]]
+- [[07-End-to-End-Example/01-DB-First-Example|DB-first cheatsheet]]

@@ -45,8 +45,19 @@ tags: [moc, index]
 - [[05-Databases/03-SQL-Server-Caveats|3. SQL Server caveats]]
 - [[05-Databases/04-Choosing-a-Backend|4. Choosing a backend]]
 
-## 6. End-to-end example — the "just show me the code" page
-- [[06-End-to-End-Example/00-End-to-End-Example|0. Three models, a migration, and CRUD]]
+## 6. DB-First — adopting an existing database
+- [[06-DB-First/00-DB-First-Overview|0. Overview — when to choose DB-first]]
+- [[06-DB-First/01-The-Legacy-Schema|1. The legacy schema we'll work with]]
+- [[06-DB-First/02-inspectdb-Workflow|2. The `inspectdb` workflow]]
+- [[06-DB-First/03-Cleaning-Up-Generated-Models|3. Cleaning up generated models]]
+- [[06-DB-First/04-Taking-Ownership|4. Taking ownership — `--fake-initial`]]
+- [[06-DB-First/05-Multi-Database-and-Routers|5. Multiple databases and routers]]
+- [[06-DB-First/06-Testing-Adopted-Schemas|6. Testing adopted schemas]]
+- [[06-DB-First/07-Caveats-and-Sharp-Edges|7. Caveats and sharp edges]]
+
+## 7. End-to-end examples — the "just show me the code" pages
+- [[07-End-to-End-Example/00-End-to-End-Example|0. Model-first — three models, a migration, and CRUD]]
+- [[07-End-to-End-Example/01-DB-First-Example|1. DB-first cheatsheet — five steps into a legacy DB]]
 
 ## Presentation reading order
 
@@ -58,4 +69,5 @@ For a 30-45 minute talk, walk:
 4. Migrations 0, 3, 5 (8 min — workflow + landmines)
 5. DAL 0 (5 min — the question and the four patterns)
 6. Databases 1 + 3 (5 min — Postgres love + SQL Server warnings)
-7. End-to-end example (5 min — closing demo / takeaway page)
+7. DB-First 0 + 3 + 4 (5 min — inspectdb workflow + cleanup + ownership)
+8. End-to-end examples (5 min — closing demo / takeaway pages)
