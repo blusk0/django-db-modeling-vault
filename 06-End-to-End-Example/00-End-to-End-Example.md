@@ -2,13 +2,13 @@
 tags: [example, end-to-end, copy-pasteable]
 ---
 
-# End-to-End Example — Three Models, a Migration, and CRUD
+# End-to-End Example — Four Models, a Migration, and CRUD
 
-> **Summary** — The "I just want to know exactly how to do this" page. Define three normalized models (`Imprint`, `Title`, `Edition`), generate and apply the migration, then run through Create / Read / Update / Delete in the Django shell. Everything below assumes a Django 5.x project with a `catalog` app already registered in `INSTALLED_APPS`.
+> **Summary** — The "I just want to know exactly how to do this" page. Define four normalized models (`Imprint`, `Title`, `Edition`, `Format`), generate and apply the migration, then run through Create / Read / Update / Delete in the Django shell. Everything below assumes a Django 5.x project with a `catalog` app already registered in `INSTALLED_APPS`.
 
-## The three models
+## The four models
 
-Publishing-domain example. **One imprint → many titles → many editions**, all FK-normalized.
+Publishing-domain example. **One imprint → many titles → many editions**, and **one format → many editions**, all FK-normalized.
 
 ```python
 # catalog/models.py
@@ -47,19 +47,28 @@ class Title(models.Model):
         return self.name
 
 
-class Edition(models.Model):
-    class Format(models.TextChoices):
-        HARDCOVER = "HC", "Hardcover"
-        PAPERBACK = "PB", "Paperback"
-        EBOOK = "EB", "Ebook"
-        AUDIOBOOK = "AB", "Audiobook"
+class Format(models.Model):
+    code = models.CharField(max_length=2, unique=True)   # "HC", "PB", "EB", "AB"
+    name = models.CharField(max_length=50, unique=True)  # "Hardcover", "Paperback", …
 
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
+class Edition(models.Model):
     title = models.ForeignKey(
         Title,
         on_delete=models.CASCADE,        # deleting a title removes its editions
         related_name="editions",
     )
-    format = models.CharField(max_length=2, choices=Format.choices)
+    format = models.ForeignKey(
+        Format,
+        on_delete=models.PROTECT,        # don't lose editions if a format row is removed
+        related_name="editions",
+    )
     isbn = models.CharField(max_length=17, unique=True)
     list_price = models.DecimalField(max_digits=8, decimal_places=2)
 
@@ -72,20 +81,23 @@ class Edition(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.title.name} ({self.get_format_display()})"
+        return f"{self.title.name} ({self.format.name})"
 ```
 
 ```mermaid
 erDiagram
-    IMPRINT ||--o{ TITLE : publishes
-    TITLE ||--o{ EDITION : "released as"
+    IMPRINT ||--o{ TITLE   : publishes
+    TITLE   ||--o{ EDITION : "released as"
+    FORMAT  ||--o{ EDITION : "issued in"
 ```
 
 Why each choice was made:
 
+- `Format` is its own table, not a `TextChoices` enum on `Edition` — formats are a real-world reference list. Putting them in a table means you can add `LARGE_PRINT` without a code change or migration, and you can attach attributes to a format later (e.g. `is_digital`, `default_tax_code`) without bloating `Edition`.
 - `on_delete=PROTECT` on `Title.imprint` — refuses to delete an imprint that still has titles. Catalogue data shouldn't silently vanish.
+- `on_delete=PROTECT` on `Edition.format` — same reasoning: deleting a `Format` row shouldn't quietly drop every edition that used it.
 - `on_delete=CASCADE` on `Edition.title` — editions are *owned* by a title; if the title is gone, the editions are meaningless.
-- `unique=True` on `Imprint.name` and `Edition.isbn` — both are real-world unique identifiers.
+- `unique=True` on `Imprint.name`, `Format.code`, `Format.name`, and `Edition.isbn` — all are real-world unique identifiers.
 - `UniqueConstraint(["title", "format"])` — you can have one Hardcover of *Beloved*, not two.
 - `Meta.indexes` on `(imprint, -published_on)` — supports the common "show recent titles from this imprint" query.
 
@@ -95,6 +107,7 @@ Why each choice was made:
 $ ./manage.py makemigrations catalog
 Migrations for 'catalog':
   catalog/migrations/0001_initial.py
+    + Create model Format
     + Create model Imprint
     + Create model Title
     + Create model Edition
@@ -128,6 +141,15 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
+            name="Format",
+            fields=[
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
+                ("code", models.CharField(max_length=2, unique=True)),
+                ("name", models.CharField(max_length=50, unique=True)),
+            ],
+            options={"ordering": ["name"]},
+        ),
+        migrations.CreateModel(
             name="Imprint",
             fields=[
                 ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -153,13 +175,13 @@ class Migration(migrations.Migration):
             name="Edition",
             fields=[
                 ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
-                ("format", models.CharField(
-                    choices=[("HC", "Hardcover"), ("PB", "Paperback"),
-                             ("EB", "Ebook"), ("AB", "Audiobook")],
-                    max_length=2,
-                )),
                 ("isbn", models.CharField(max_length=17, unique=True)),
                 ("list_price", models.DecimalField(max_digits=8, decimal_places=2)),
+                ("format", models.ForeignKey(
+                    on_delete=django.db.models.deletion.PROTECT,
+                    related_name="editions",
+                    to="catalog.format",
+                )),
                 ("title", models.ForeignKey(
                     on_delete=django.db.models.deletion.CASCADE,
                     related_name="editions",
@@ -191,12 +213,18 @@ $ ./manage.py shell
 ```python
 from datetime import date
 from decimal import Decimal
-from catalog.models import Imprint, Title, Edition
+from catalog.models import Imprint, Title, Edition, Format
 ```
 
 ### Create
 
 ```python
+# Seed the reference table once — in a real project this lives in a data migration
+hardcover = Format.objects.create(code="HC", name="Hardcover")
+paperback = Format.objects.create(code="PB", name="Paperback")
+ebook     = Format.objects.create(code="EB", name="Ebook")
+audiobook = Format.objects.create(code="AB", name="Audiobook")
+
 # Make an imprint
 knopf = Imprint.objects.create(name="Knopf")
 
@@ -210,13 +238,13 @@ beloved = Title.objects.create(
 # Make editions for that title
 Edition.objects.create(
     title=beloved,
-    format=Edition.Format.HARDCOVER,
+    format=hardcover,
     isbn="978-0-1400-6243-0",
     list_price=Decimal("28.00"),
 )
 Edition.objects.create(
     title=beloved,
-    format="PB",                          # the raw choice value also works
+    format=paperback,
     isbn="978-1-4000-3341-6",
     list_price=Decimal("16.00"),
 )
@@ -243,10 +271,15 @@ list(beloved.editions.all())               # [<Edition: Beloved (Hardcover)>, ..
 for t in Title.objects.select_related("imprint"):
     print(t.imprint.name, "—", t.name)
 
-# Avoid N+1 going reverse — two queries total, regardless of N titles
-for t in Title.objects.prefetch_related("editions"):
+# Avoid N+1 going reverse — three queries total (titles, editions, formats),
+# regardless of N titles. select_related("format") on the prefetch joins the
+# format row so e.format.name doesn't trigger a query per edition.
+from django.db.models import Prefetch
+for t in Title.objects.prefetch_related(
+    Prefetch("editions", queryset=Edition.objects.select_related("format")),
+):
     for e in t.editions.all():
-        print(t.name, e.get_format_display(), e.list_price)
+        print(t.name, e.format.name, e.list_price)
 
 # Aggregate — let SQL count
 from django.db.models import Count
@@ -261,7 +294,12 @@ beloved.published_on = date(1987, 9, 1)
 beloved.save(update_fields=["published_on"])
 
 # Bulk update — atomic at the DB level, bypasses save() and signals
-Edition.objects.filter(title=beloved, format="HC").update(
+Edition.objects.filter(title=beloved, format=hardcover).update(
+    list_price=Decimal("30.00"),
+)
+
+# Filtering by a FK's column also works without first fetching the Format row
+Edition.objects.filter(title=beloved, format__code="HC").update(
     list_price=Decimal("30.00"),
 )
 
@@ -274,7 +312,7 @@ Edition.objects.filter(pk=1).update(list_price=F("list_price") + Decimal("1.00")
 
 ```python
 # Delete one row
-Edition.objects.filter(title=beloved, format="EB").delete()
+Edition.objects.filter(title=beloved, format=ebook).delete()
 
 # CASCADE in action — deleting a Title removes all its Editions
 # (because of on_delete=CASCADE on Edition.title)
