@@ -4,7 +4,7 @@ tags: [dal, architecture]
 
 # Does Django Even Have a Data Access Layer?
 
-> **Summary** — No, not in the formal "DAO pattern" sense. Django's ORM *is* the data access layer — every `Model` and `QuerySet` is part of it. But the framework is silent on **where business logic lives**, and the community has developed several conventions. This section walks through them and then commits to [[05-Team-Recommendation|one]].
+> **Summary** — No, not in the formal "DAO pattern" sense. Django's ORM *is* the data access layer — every `Model` and `QuerySet` is part of it. But the framework is silent on **where business logic lives**, and the community has developed several conventions. This section walks through the four patterns in common use so a team can pick the one that fits.
 
 ## The question every Django codebase eventually faces
 
@@ -38,7 +38,6 @@ These aren't mutually exclusive. A real codebase typically combines two or three
 - [[02-Custom-QuerySets-and-Managers]] — the idiomatic Django answer for queries.
 - [[03-Services-Layer]] — the HackSoft approach for writes.
 - [[04-Repository-Pattern]] — when (rarely) you actually need it.
-- [[05-Team-Recommendation]] — **our convention**.
 
 ## See also
 

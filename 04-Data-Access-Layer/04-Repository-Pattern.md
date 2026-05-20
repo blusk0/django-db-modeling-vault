@@ -99,4 +99,3 @@ Don't use the Repository pattern in a Django app unless you're committing to a d
 
 - [[00-Does-Django-Have-a-DAL]]
 - [[03-Services-Layer]]
-- [[05-Team-Recommendation]]

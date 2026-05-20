@@ -80,7 +80,7 @@ class Order(models.Model):
     objects = OrderManager()
 ```
 
-> `place()` is a *write* helper. As you'll see in [[../04-Data-Access-Layer/05-Team-Recommendation|the team recommendation]], we usually move non-trivial writes out to a services layer rather than the manager.
+> `place()` is a *write* helper. Non-trivial writes often live in a [[../04-Data-Access-Layer/03-Services-Layer|services layer]] rather than on the manager — see the DAL section.
 
 ## Multiple managers — `objects` and something else
 

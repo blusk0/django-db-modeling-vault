@@ -37,7 +37,6 @@ tags: [moc, index]
 - [[04-Data-Access-Layer/02-Custom-QuerySets-and-Managers|2. Custom QuerySets & Managers — the idiomatic answer]]
 - [[04-Data-Access-Layer/03-Services-Layer|3. Services layer — the HackSoft approach]]
 - [[04-Data-Access-Layer/04-Repository-Pattern|4. Repository pattern — when (rarely) it helps]]
-- [[04-Data-Access-Layer/05-Team-Recommendation|5. **Our team's convention** (opinionated)]]
 
 ## 5. Databases — picking and using a backend
 - [[05-Databases/00-Officially-Supported-Backends|0. Officially-supported backends]]
@@ -57,6 +56,6 @@ For a 30-45 minute talk, walk:
 2. Foundations 1 → 4 (10 min — concepts)
 3. ORM 0 → 5 (10 min — Django mechanics)
 4. Migrations 0, 3, 5 (8 min — workflow + landmines)
-5. DAL 0 + 5 (5 min — the question and our answer)
+5. DAL 0 (5 min — the question and the four patterns)
 6. Databases 1 + 3 (5 min — Postgres love + SQL Server warnings)
 7. End-to-end example (5 min — closing demo / takeaway page)

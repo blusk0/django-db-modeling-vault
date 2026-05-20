@@ -116,4 +116,3 @@ For those, see [[03-Services-Layer]].
 
 - [[../02-Django-ORM/04-Managers-and-QuerySets]]
 - [[../02-Django-ORM/05-Query-Performance]]
-- [[05-Team-Recommendation]]

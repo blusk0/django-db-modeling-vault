@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02-Django-ORM/00-ORM-Overview.md",
+                "file": "04-Data-Access-Layer/03-Services-Layer.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00-ORM-Overview"
+              "title": "03-Services-Layer"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "02-Django-ORM/00-ORM-Overview.md",
+                "file": "04-Data-Access-Layer/03-Services-Layer.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 00-ORM-Overview"
+              "title": "Backlinks for 03-Services-Layer"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "02-Django-ORM/00-ORM-Overview.md",
+                "file": "04-Data-Access-Layer/03-Services-Layer.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from 00-ORM-Overview"
+              "title": "Outgoing links from 03-Services-Layer"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02-Django-ORM/00-ORM-Overview.md",
+                "file": "04-Data-Access-Layer/03-Services-Layer.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of 00-ORM-Overview"
+              "title": "Outline of 03-Services-Layer"
             }
           }
         ]
@@ -185,32 +185,32 @@
   },
   "active": "75a91f1951a7e260",
   "lastOpenFiles": [
+    "04-Data-Access-Layer/05-Team-Recommendation.md",
+    "04-Data-Access-Layer/03-Services-Layer.md",
+    "04-Data-Access-Layer/04-Repository-Pattern.md",
+    "04-Data-Access-Layer/00-Does-Django-Have-a-DAL.md",
+    "03-Migrations/03-Zero-Downtime-Patterns.md",
+    "03-Migrations/02-Data-Migrations.md",
+    "03-Migrations/01-Workflow.md",
+    "03-Migrations/00-How-Migrations-Work.md",
+    "02-Django-ORM/06-Transactions.md",
+    "02-Django-ORM/05-Query-Performance.md",
+    "02-Django-ORM/04-Managers-and-QuerySets.md",
+    "01-Foundations/04-Indexes.md",
+    "02-Django-ORM/03-Meta-Options.md",
+    "02-Django-ORM/02-Relationships.md",
+    "02-Django-ORM/01-Fields-and-Types.md",
+    "02-Django-ORM/00-ORM-Overview.md",
     "06-End-to-End-Example/00-End-to-End-Example.md",
     "00-Map-of-Content.md",
     "06-End-to-End-Example",
     "05-Databases/00-Officially-Supported-Backends.md",
     "01-Foundations/03-Foreign-Keys-and-Integrity.md",
-    "01-Foundations/04-Indexes.md",
-    "03-Migrations/00-How-Migrations-Work.md",
     "01-Foundations/02-Primary-Keys.md",
     "01-Foundations/01-Normalization.md",
     "05-Databases/01-PostgreSQL-Deep-Dive.md",
-    "02-Django-ORM/02-Relationships.md",
-    "02-Django-ORM/01-Fields-and-Types.md",
-    "02-Django-ORM/00-ORM-Overview.md",
     "01-Foundations/00-Why-Modeling-Matters.md",
     "05-Databases/04-Choosing-a-Backend.md",
-    "05-Databases/03-SQL-Server-Caveats.md",
-    "05-Databases/02-PostgreSQL-Django-Specific.md",
-    "04-Data-Access-Layer/05-Team-Recommendation.md",
-    "04-Data-Access-Layer/04-Repository-Pattern.md",
-    "04-Data-Access-Layer/03-Services-Layer.md",
-    "04-Data-Access-Layer/02-Custom-QuerySets-and-Managers.md",
-    "04-Data-Access-Layer/01-Fat-Models.md",
-    "03-Migrations/05-Common-Pitfalls.md",
-    "03-Migrations/04-Squashing-and-Cleanup.md",
-    "03-Migrations/03-Zero-Downtime-Patterns.md",
-    "03-Migrations/02-Data-Migrations.md",
-    "03-Migrations/01-Workflow.md"
+    "05-Databases/03-SQL-Server-Caveats.md"
   ]
 }

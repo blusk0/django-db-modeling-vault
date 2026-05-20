@@ -97,4 +97,3 @@ For everything else, complement fat models with [[02-Custom-QuerySets-and-Manage
 - [[00-Does-Django-Have-a-DAL]]
 - [[02-Custom-QuerySets-and-Managers]]
 - [[03-Services-Layer]]
-- [[05-Team-Recommendation]]

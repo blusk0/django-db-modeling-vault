@@ -21,7 +21,7 @@ flowchart LR
 The ORM is doing four jobs:
 
 1. **Schema definition** — your class declares what tables/columns/indexes exist.
-2. **Migration generation** — diffing class state against DB state to produce DDL.
+2. **Migration generation** — diffing class state against DB state to produce **DDL** (Data Definition Language — the schema-changing SQL: `CREATE TABLE`, `ALTER TABLE`, `CREATE INDEX`, `DROP TABLE`, etc.).
 3. **Query construction** — turning method chains into SQL.
 4. **Row hydration** — turning result rows back into Python objects.
 

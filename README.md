@@ -31,7 +31,6 @@
 - [[01-Foundations/00-Why-Modeling-Matters|Why modeling matters]]
 - [[02-Django-ORM/00-ORM-Overview|How Django's ORM works]]
 - [[03-Migrations/03-Zero-Downtime-Patterns|Zero-downtime migrations]]
-- [[04-Data-Access-Layer/05-Team-Recommendation|Our DAL convention]]
 - [[05-Databases/01-PostgreSQL-Deep-Dive|PostgreSQL deep-dive]]
 - [[05-Databases/03-SQL-Server-Caveats|SQL Server caveats]]
 - [[06-End-to-End-Example/00-End-to-End-Example|End-to-end example — models, migration, CRUD]]

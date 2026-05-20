@@ -136,5 +136,4 @@ Don't import `services` from `models` — that creates cycles and confuses the l
 
 - [[01-Fat-Models]] — what services replace.
 - [[02-Custom-QuerySets-and-Managers]] — what services *don't* replace (reads).
-- [[05-Team-Recommendation]]
 - [HackSoftware Django Styleguide](https://github.com/HackSoftware/Django-Styleguide)
