@@ -4,7 +4,7 @@ tags: [foundations, overview]
 
 # Why Modeling Matters
 
-> **TL;DR** — The ORM, or Object Relational Mapper, provides the means to ensure that database entities and application models are always in alignment. It also fits nicely with the Inversion of Control paradigm that dictates that the UI should drive the business logic should drive the data layer.
+> **Summary** — The ORM, or Object Relational Mapper, provides the means to ensure that database entities and application models are always in alignment. It also fits nicely with the Inversion of Control paradigm that dictates that the UI should drive the business logic should drive the data layer.
 
 ## What lives in this section
 

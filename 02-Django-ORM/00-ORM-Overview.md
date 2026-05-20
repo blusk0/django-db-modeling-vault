@@ -4,7 +4,7 @@ tags: [orm, overview]
 
 # The Django ORM — How It Works
 
-> **TL;DR** — Django's ORM maps Python classes to database tables. Each `Model` subclass = one table. Each class attribute that is a `Field` = one column. Querying uses `Manager`/`QuerySet` chains that lazily compile to SQL. The ORM is excellent for ~95% of queries and a leaky abstraction for the other 5%; knowing where the leaks are is half the job.
+> **Summary** — Django's ORM maps Python classes to database tables. Each `Model` subclass = one table. Each class attribute that is a `Field` = one column. Querying uses `Manager`/`QuerySet` chains that lazily compile to SQL. The ORM is excellent for ~95% of queries and a leaky abstraction for the other 5%; knowing where the leaks are is half the job.
 
 ## The mental model
 

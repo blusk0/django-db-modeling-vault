@@ -4,7 +4,7 @@ tags: [migrations, production, zero-downtime]
 
 # Zero-Downtime Migration Patterns
 
-> **TL;DR** — On a live system with a populated database, naive schema changes lock tables, break running code, or both. The cure is the **expand/contract pattern**: make additive changes first, deploy code that tolerates both shapes, backfill, then remove the old shape. Specific tactics: add columns as nullable, use `CREATE INDEX CONCURRENTLY` on Postgres, never `RENAME` a column blindly, decouple schema and data migrations.
+> **Summary** — On a live system with a populated database, naive schema changes lock tables, break running code, or both. The cure is the **expand/contract pattern**: make additive changes first, deploy code that tolerates both shapes, backfill, then remove the old shape. Specific tactics: add columns as nullable, use `CREATE INDEX CONCURRENTLY` on Postgres, never `RENAME` a column blindly, decouple schema and data migrations.
 
 ## Why "just run the migration" sometimes breaks production
 

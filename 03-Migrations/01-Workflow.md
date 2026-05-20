@@ -4,7 +4,7 @@ tags: [migrations, workflow]
 
 # The Day-to-Day Migration Workflow
 
-> **TL;DR** — Change your `models.py`. Run `makemigrations`. **Read the generated file.** Run `migrate`. Commit the migration. When in doubt about the SQL Django will emit, use `sqlmigrate`. Always read the migration before applying it to anything shared.
+> **Summary** — Change your `models.py`. Run `makemigrations`. **Read the generated file.** Run `migrate`. Commit the migration. When in doubt about the SQL Django will emit, use `sqlmigrate`. Always read the migration before applying it to anything shared.
 
 ## The four commands you'll run weekly
 

@@ -4,7 +4,7 @@ tags: [orm, transactions, atomicity]
 
 # Transactions & Isolation
 
-> **TL;DR** — Django runs in **autocommit mode** by default: every statement is its own transaction. Wrap related writes in `transaction.atomic()` to make them succeed-or-fail together. Use `select_for_update()` to take row locks. Understand that **integrity errors inside an atomic block poison the transaction** — you cannot do more writes until you exit the block.
+> **Summary** — Django runs in **autocommit mode** by default: every statement is its own transaction. Wrap related writes in `transaction.atomic()` to make them succeed-or-fail together. Use `select_for_update()` to take row locks. Understand that **integrity errors inside an atomic block poison the transaction** — you cannot do more writes until you exit the block.
 
 ## Why transactions matter
 

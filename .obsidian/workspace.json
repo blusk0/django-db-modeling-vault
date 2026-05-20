@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-Foundations/01-Normalization.md",
+                "file": "02-Django-ORM/00-ORM-Overview.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-Normalization"
+              "title": "00-ORM-Overview"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "01-Foundations/01-Normalization.md",
+                "file": "02-Django-ORM/00-ORM-Overview.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 01-Normalization"
+              "title": "Backlinks for 00-ORM-Overview"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01-Foundations/01-Normalization.md",
+                "file": "02-Django-ORM/00-ORM-Overview.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from 01-Normalization"
+              "title": "Outgoing links from 00-ORM-Overview"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "01-Foundations/01-Normalization.md",
+                "file": "02-Django-ORM/00-ORM-Overview.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of 01-Normalization"
+              "title": "Outline of 00-ORM-Overview"
             }
           }
         ]
@@ -185,12 +185,19 @@
   },
   "active": "75a91f1951a7e260",
   "lastOpenFiles": [
+    "06-End-to-End-Example/00-End-to-End-Example.md",
+    "00-Map-of-Content.md",
+    "06-End-to-End-Example",
+    "05-Databases/00-Officially-Supported-Backends.md",
+    "01-Foundations/03-Foreign-Keys-and-Integrity.md",
+    "01-Foundations/04-Indexes.md",
+    "03-Migrations/00-How-Migrations-Work.md",
+    "01-Foundations/02-Primary-Keys.md",
+    "01-Foundations/01-Normalization.md",
     "05-Databases/01-PostgreSQL-Deep-Dive.md",
     "02-Django-ORM/02-Relationships.md",
     "02-Django-ORM/01-Fields-and-Types.md",
     "02-Django-ORM/00-ORM-Overview.md",
-    "01-Foundations/02-Primary-Keys.md",
-    "01-Foundations/01-Normalization.md",
     "01-Foundations/00-Why-Modeling-Matters.md",
     "05-Databases/04-Choosing-a-Backend.md",
     "05-Databases/03-SQL-Server-Caveats.md",
@@ -204,12 +211,6 @@
     "03-Migrations/04-Squashing-and-Cleanup.md",
     "03-Migrations/03-Zero-Downtime-Patterns.md",
     "03-Migrations/02-Data-Migrations.md",
-    "03-Migrations/01-Workflow.md",
-    "02-Django-ORM/06-Transactions.md",
-    "02-Django-ORM/05-Query-Performance.md",
-    "02-Django-ORM/04-Managers-and-QuerySets.md",
-    "02-Django-ORM/03-Meta-Options.md",
-    "01-Foundations/05-Constraints.md",
-    "01-Foundations/04-Indexes.md"
+    "03-Migrations/01-Workflow.md"
   ]
 }

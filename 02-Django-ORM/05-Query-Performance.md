@@ -4,7 +4,7 @@ tags: [orm, performance, n+1]
 
 # Query Performance & the N+1 Problem
 
-> **TL;DR** — Most slow Django code is one of: (a) **N+1 queries** (fix with `select_related`/`prefetch_related`), (b) **missing indexes** (fix with `Meta.indexes` / `db_index`), or (c) **iterating in Python what the DB could do in SQL** (fix with `F()`, `Q()`, `annotate()`, `Subquery`, `bulk_*`). Measure with `EXPLAIN` and `django-debug-toolbar`. Never optimize blindly.
+> **Summary** — Most slow Django code is one of: (a) **N+1 queries** (fix with `select_related`/`prefetch_related`), (b) **missing indexes** (fix with `Meta.indexes` / `db_index`), or (c) **iterating in Python what the DB could do in SQL** (fix with `F()`, `Q()`, `annotate()`, `Subquery`, `bulk_*`). Measure with `EXPLAIN` and `django-debug-toolbar`. Never optimize blindly.
 
 ## The N+1 problem
 

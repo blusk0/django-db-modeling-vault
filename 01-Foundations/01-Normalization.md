@@ -4,22 +4,20 @@ tags: [foundations, normalization]
 
 # Normalization
 
-> **TL;DR** — Normalization is the process of restructuring tables so that **each fact lives in exactly one place**. The practical target for most Django apps is **3rd Normal Form (3NF)**: no repeating groups, every non-key column depends on the *whole* primary key, and on *nothing but* the primary key. Start normalized, denormalize only when measurement proves you need to.
+> **Summary** — Normalization is the process of restructuring tables so that **each fact lives in exactly one place**. The practical target for most Django apps is **3rd Normal Form (3NF)**: no repeating groups, every non-key column depends on the *whole* primary key, and on *nothing but* the primary key. Start normalized, denormalize only when measurement proves you need to.
 
 ## Why normalize
 
 A denormalized catalog table looks convenient until you have to update something.
 
-```text
-catalog (denormalized)
-─────────────────────────────────────────────────────────────────────────────────────────
-id │ title    │ author_name     │ author_email │ format    │ imprint │ division
-─────────────────────────────────────────────────────────────────────────────────────────
- 1 │ Beloved  │ Toni Morrison   │ tm@pub.com   │ Hardcover │ Knopf   │ Knopf Doubleday
- 2 │ Beloved  │ Toni Morrison   │ tm@pub.com   │ Paperback │ Knopf   │ Knopf Doubleday
- 3 │ The Road │ Cormac McCarthy │ cm@pub.com   │ Hardcover │ Knopf   │ Knopf Doubleday
- 4 │ The Road │ Cormac McCarthy │ cm@pub.com   │ Audiobook │ Knopf   │ Knopf Doubleday
-```
+*`catalog` (denormalized)*
+
+| id | title | author_name | author_email | format | imprint | division |
+|----|-------|-------------|--------------|--------|---------|----------|
+| 1 | Beloved | Toni Morrison | tm@pub.com | Hardcover | Knopf | Knopf Doubleday |
+| 2 | Beloved | Toni Morrison | tm@pub.com | Paperback | Knopf | Knopf Doubleday |
+| 3 | The Road | Cormac McCarthy | cm@pub.com | Hardcover | Knopf | Knopf Doubleday |
+| 4 | The Road | Cormac McCarthy | cm@pub.com | Audiobook | Knopf | Knopf Doubleday |
 
 Problems already visible:
 
@@ -34,21 +32,32 @@ Problems already visible:
 Each cell holds a single value. No comma-separated lists, no `formats` column with `"hardcover,paperback,ebook"` jammed in.
 
 **Violation** — a co-authored title with both names smashed into one cell:
-```text
-id │ title                 │ authors
- 1 │ The Elements of Style │ "Strunk, William; White, E. B."
-```
+
+| id | title | authors |
+|----|-------|---------|
+| 1 | The Elements of Style | "Strunk, William; White, E. B." |
 
 **Fixed** — pull authors into their own table; relate via an `authorship` join row per author:
-```text
-titles:      id │ title                       authorship:  title_id │ author_id │ sort_order
-             1  │ The Elements of Style                         1   │     1     │     1
-                                                                1   │     2     │     2
 
-authors:     id │ name
-             1  │ William Strunk
-             2  │ E. B. White
-```
+*`titles`*
+
+| id | title |
+|----|-------|
+| 1 | The Elements of Style |
+
+*`authors`*
+
+| id | name |
+|----|------|
+| 1 | William Strunk |
+| 2 | E. B. White |
+
+*`authorship`*
+
+| title_id | author_id | sort_order |
+|----------|-----------|------------|
+| 1 | 1 | 1 |
+| 1 | 2 | 2 |
 
 The `sort_order` column matters here — book covers don't list authors alphabetically.
 
@@ -57,13 +66,13 @@ The `sort_order` column matters here — book covers don't list authors alphabet
 Only matters when you have a **composite primary key**. Every non-key column must depend on *all* parts of the key.
 
 **Violation** — `editions` with composite PK `(title_id, format_code)`:
-```text
-title_id │ format_code │ isbn           │ list_price │ format_name
-   1     │    HC       │ 978-0-...-001  │   28.00    │ Hardcover
-   1     │    PB       │ 978-0-...-002  │   16.00    │ Paperback
-   2     │    HC       │ 978-0-...-003  │   26.00    │ Hardcover
-   2     │    AB       │ 978-0-...-004  │   34.99    │ Audiobook
-```
+
+| title_id | format_code | isbn | list_price | format_name |
+|----------|-------------|------|-----------:|-------------|
+| 1 | HC | 978-0-...-001 | 28.00 | Hardcover |
+| 1 | PB | 978-0-...-002 | 16.00 | Paperback |
+| 2 | HC | 978-0-...-003 | 26.00 | Hardcover |
+| 2 | AB | 978-0-...-004 | 34.99 | Audiobook |
 
 `format_name` depends only on `format_code`, not on the whole PK — every "HC" row in the table repeats "Hardcover" forever. Move `format_name` to a `formats` lookup table keyed on `format_code`. `isbn` and `list_price` *do* depend on both parts of the key (a paperback of *Beloved* has a different ISBN and price than the hardcover), so those stay.
 
@@ -72,18 +81,14 @@ title_id │ format_code │ isbn           │ list_price │ format_name
 Every non-key column depends *directly* on the PK, not via another non-key column.
 
 **Violation** — `titles`:
-```text
-id │ title    │ imprint_id │ division_name
- 1 │ Beloved  │     7      │ Knopf Doubleday
- 2 │ The Road │     7      │ Knopf Doubleday
- 3 │ Dune     │    12      │ Random House
-```
+
+| id | title | imprint_id | division_name |
+|----|-------|-----------:|---------------|
+| 1 | Beloved | 7 | Knopf Doubleday |
+| 2 | The Road | 7 | Knopf Doubleday |
+| 3 | Dune | 12 | Random House |
 
 `division_name` depends on `imprint_id` (every title under Knopf belongs to Knopf Doubleday, no matter which title), which in turn depends on `id`. That's a transitive dependency. The division belongs on the `imprints` table; the `titles` table only needs to know its imprint.
-
-### BCNF and beyond
-
-BCNF (Boyce-Codd) is a tighter 3NF that catches some edge cases with overlapping candidate keys. 4NF and 5NF deal with multi-valued and join dependencies. **You will essentially never hit these in normal application development.** If you do, you'll know — and Codd's textbook is waiting.
 
 ## What 3NF looks like in Django
 

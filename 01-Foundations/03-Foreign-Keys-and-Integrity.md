@@ -4,7 +4,7 @@ tags: [foundations, keys, integrity]
 
 # Foreign Keys & Referential Integrity
 
-> **TL;DR** — A foreign key is a column whose value must match a primary key in another table. The DB enforces this constraint at write time — you cannot insert an order for a customer that doesn't exist, and (depending on the rule) you cannot delete a customer who has orders. In Django, `ForeignKey` creates the column and the constraint, requires an `on_delete` argument, and **automatically indexes the FK column**.
+> **Summary** — A foreign key is a column whose value must match a primary key in another table. The DB enforces this constraint at write time — you cannot insert an order for a customer that doesn't exist, and (depending on the rule) you cannot delete a customer who has orders. In Django, `ForeignKey` creates the column and the constraint, requires an `on_delete` argument, and **automatically indexes the FK column**.
 
 ## What integrity buys you
 
@@ -79,7 +79,7 @@ Possible, but rare. Most natural-key designs end up wanting a surrogate `id` plu
 
 ## Self-referential FKs
 
-A classic for trees, replies, org charts:
+A classic for trees, replies, and org charts. Use the string `"self"` to refer to the model being defined — at class-definition time the class doesn't exist yet, so Django defers the lookup until the model registry is built.
 
 ```python
 class Comment(models.Model):
@@ -93,7 +93,28 @@ class Comment(models.Model):
     )
 ```
 
-> For deep trees, look at `django-treebeard` or `django-mptt`. Recursive CTEs work fine on Postgres too.
+Three things that aren't obvious from the example:
+
+- **`null=True` is almost always required.** The root of a tree has no parent. This is one of the few cases where `null=True` on a relational field is idiomatic Django.
+- **`on_delete` has tree-shape consequences.** `CASCADE` deletes the entire subtree under a removed node. `SET_NULL` orphans the children (they become new roots). `PROTECT` refuses to delete any node that has children.
+- **Reverse access is free.** `comment.replies.all()` gives you the children of any node directly, named via `related_name`.
+
+### Self-referential many-to-many
+
+`ManyToManyField` can also point at `"self"`. The `symmetrical=` flag controls whether the relationship implies both directions:
+
+```python
+class User(models.Model):
+    friends = models.ManyToManyField("self")                              # symmetrical (default)
+    follows = models.ManyToManyField("self", symmetrical=False, related_name="followers")
+```
+
+- **Symmetric** (default) — adding A→B implies B→A. No reverse accessor exists; both sides are the same set. Friendships, mutual follows, "same-as" links.
+- **Asymmetric** — A→B does *not* imply B→A. Django creates a reverse accessor (here `user.followers`) for the inverse direction. Follower/following, manager/report, citation/cited-by.
+
+### Walking deep trees is N+1 in disguise
+
+A `parent` FK lets you fetch one level cheaply (`select_related("parent")`) but not arbitrary depth. To walk a five-level reply chain you'd run five queries unless the depth is fixed. For deep or variable-depth trees, use a recursive CTE (Postgres handles them well) or a dedicated tree library — `django-treebeard` (path-based) or `django-mptt` (nested sets). Both store extra metadata so subtree queries become a single indexed range scan rather than a recursion in Python.
 
 ## `related_name` — name the reverse accessor
 

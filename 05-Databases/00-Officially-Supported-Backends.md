@@ -4,7 +4,7 @@ tags: [databases, overview]
 
 # Officially Supported Backends
 
-> **TL;DR** — Django officially supports **PostgreSQL, MariaDB, MySQL, SQLite, and Oracle**. SQL Server is **not** in core — it requires the third-party `mssql-django` backend. For new projects, choose PostgreSQL unless an external constraint forces you elsewhere.
+> **Summary** — Django officially supports **PostgreSQL, MariaDB, MySQL, SQLite, and Oracle**. SQL Server is **not** in core — it requires the third-party `mssql-django` backend. For new projects, choose PostgreSQL unless an external constraint forces you elsewhere.
 
 ## The official matrix
 

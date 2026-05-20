@@ -4,7 +4,7 @@ tags: [databases, sql-server, caveats]
 
 # SQL Server Caveats
 
-> **TL;DR** — **SQL Server is not officially supported by Django core.** Using it requires the third-party backend **`mssql-django`** (maintained by Microsoft, built on `pyodbc` + an ODBC driver). It works, but you should plan around real feature gaps: no JSONB-equivalent indexing, no array fields, weaker `RETURNING` semantics, case-insensitive collations by default, and significant migration footguns under load. Pick SQL Server only when an external constraint forces you to — never as a greenfield default.
+> **Summary** — **SQL Server is not officially supported by Django core.** Using it requires the third-party backend **`mssql-django`** (maintained by Microsoft, built on `pyodbc` + an ODBC driver). It works, but you should plan around real feature gaps: no JSONB-equivalent indexing, no array fields, weaker `RETURNING` semantics, case-insensitive collations by default, and significant migration footguns under load. Pick SQL Server only when an external constraint forces you to — never as a greenfield default.
 
 ## What "not supported" means
 

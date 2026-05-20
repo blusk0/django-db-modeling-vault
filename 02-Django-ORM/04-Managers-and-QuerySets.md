@@ -4,7 +4,7 @@ tags: [orm, managers, querysets]
 
 # Custom Managers and QuerySets
 
-> **TL;DR** — A `Manager` is what `Model.objects` is. A `QuerySet` is the chainable, lazy query-builder it returns. The **idiomatic Django way** to encapsulate query logic is: write a custom `QuerySet` class with named methods, expose it as a `Manager`, and chain freely. This is the Django answer to "where do read-side queries live."
+> **Summary** — A `Manager` is what `Model.objects` is. A `QuerySet` is the chainable, lazy query-builder it returns. The **idiomatic Django way** to encapsulate query logic is: write a custom `QuerySet` class with named methods, expose it as a `Manager`, and chain freely. This is the Django answer to "where do read-side queries live."
 
 ## The two-layer model
 

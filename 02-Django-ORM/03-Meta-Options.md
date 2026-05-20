@@ -4,7 +4,7 @@ tags: [orm, meta]
 
 # Model `Meta` Options
 
-> **TL;DR** — `class Meta` is where you put per-model schema instructions that aren't fields: table name, ordering, indexes, constraints, abstract/proxy flags, app label. The five you'll touch most: `db_table`, `ordering`, `indexes`, `constraints`, and `unique_together` (deprecated — use `UniqueConstraint`).
+> **Summary** — `class Meta` is where you put per-model schema instructions that aren't fields: table name, ordering, indexes, constraints, abstract/proxy flags, app label. The five you'll touch most: `db_table`, `ordering`, `indexes`, `constraints`, and `unique_together` (deprecated — use `UniqueConstraint`).
 
 ## The reference (high-yield subset)
 

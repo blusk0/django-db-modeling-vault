@@ -4,7 +4,7 @@ tags: [dal, repository]
 
 # Repository Pattern — When (Rarely) It Helps
 
-> **TL;DR** — The Repository pattern hides persistence behind a domain-level interface, so the rest of the code talks to `OrderRepository.find_overdue()` instead of `Order.objects.filter(...)`. In Django this is usually **redundant** — the ORM is already a repository — and trying to enforce it leads to anemic models and a lot of boilerplate. There are a few cases where it earns its keep. This note is honest about both.
+> **Summary** — The Repository pattern hides persistence behind a domain-level interface, so the rest of the code talks to `OrderRepository.find_overdue()` instead of `Order.objects.filter(...)`. In Django this is usually **redundant** — the ORM is already a repository — and trying to enforce it leads to anemic models and a lot of boilerplate. There are a few cases where it earns its keep. This note is honest about both.
 
 ## What the pattern is
 

@@ -4,7 +4,7 @@ tags: [dal, recommendation, opinionated]
 
 # Our DAL Convention (Opinionated)
 
-> **TL;DR** — **Custom QuerySets for reads. Services for non-trivial writes. Fat-model methods only for trivial single-row operations.** No repository pattern. Models stay thin. Views stay even thinner. This convention is small enough to teach in five minutes and scales from prototype to large codebase without rewrite.
+> **Summary** — **Custom QuerySets for reads. Services for non-trivial writes. Fat-model methods only for trivial single-row operations.** No repository pattern. Models stay thin. Views stay even thinner. This convention is small enough to teach in five minutes and scales from prototype to large codebase without rewrite.
 
 ## The convention, in one diagram
 

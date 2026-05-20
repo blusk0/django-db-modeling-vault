@@ -4,7 +4,7 @@ tags: [dal, fat-models]
 
 # Fat Models — The Default
 
-> **TL;DR** — "Fat models" means putting business logic as methods on the `Model` class. It's Django's out-of-the-box assumption and the right starting point. It scales until your `save()` overrides are several screens long, signals are firing other models' `save()`s, and you can't tell what triggered what. Then you graduate to [[03-Services-Layer|services]].
+> **Summary** — "Fat models" means putting business logic as methods on the `Model` class. It's Django's out-of-the-box assumption and the right starting point. It scales until your `save()` overrides are several screens long, signals are firing other models' `save()`s, and you can't tell what triggered what. Then you graduate to [[03-Services-Layer|services]].
 
 ## The pattern
 

@@ -4,7 +4,7 @@ tags: [dal, querysets, managers]
 
 # Custom QuerySets & Managers — the Idiomatic Read Layer
 
-> **TL;DR** — Reads belong on the queryset. Every reusable filter, annotation, or join becomes a method on a custom `QuerySet`. Expose it via `.as_manager()`. The result: composable, testable, named query primitives that live next to the model they operate on. This is the closest thing Django has to a built-in "repository for reads."
+> **Summary** — Reads belong on the queryset. Every reusable filter, annotation, or join becomes a method on a custom `QuerySet`. Expose it via `.as_manager()`. The result: composable, testable, named query primitives that live next to the model they operate on. This is the closest thing Django has to a built-in "repository for reads."
 
 ## The shape
 

@@ -4,7 +4,7 @@ tags: [migrations, pitfalls]
 
 # Common Migration Pitfalls
 
-> **TL;DR** — The things that go wrong with migrations almost always trace to a small list: editing applied migrations, the rename trap, missing migrations from `git`, transaction wrapping on non-transactional DDL, and forgetting that production data is bigger and slower than dev data. This note enumerates them.
+> **Summary** — The things that go wrong with migrations almost always trace to a small list: editing applied migrations, the rename trap, missing migrations from `git`, transaction wrapping on non-transactional DDL, and forgetting that production data is bigger and slower than dev data. This note enumerates them.
 
 ## 1. Editing a migration that's already been applied
 

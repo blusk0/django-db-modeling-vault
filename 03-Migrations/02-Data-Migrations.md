@@ -4,7 +4,7 @@ tags: [migrations, data]
 
 # Data Migrations — `RunPython` and `RunSQL`
 
-> **TL;DR** — A schema migration changes the *shape* of the database. A data migration changes the *content*. Use `RunPython` for Python-side logic and `RunSQL` for set-based operations. **Always use the historical model accessor (`apps.get_model`)**, not the imported model — your `models.py` is the future, the migration is the past. Always provide a `reverse_code`, or explicitly `RunPython.noop`.
+> **Summary** — A schema migration changes the *shape* of the database. A data migration changes the *content*. Use `RunPython` for Python-side logic and `RunSQL` for set-based operations. **Always use the historical model accessor (`apps.get_model`)**, not the imported model — your `models.py` is the future, the migration is the past. Always provide a `reverse_code`, or explicitly `RunPython.noop`.
 
 ## When to write a data migration
 

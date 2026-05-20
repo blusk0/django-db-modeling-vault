@@ -4,7 +4,7 @@ tags: [orm, fields]
 
 # Field Types and Their SQL Equivalents
 
-> **TL;DR** — A Django field is a Python class whose `db_type()` returns a SQL type string. Pick the narrowest field that fits — `CharField(max_length=50)` is not just documentation, it's `VARCHAR(50)` in the DB. The wrong field type bleeds storage, breaks indexes, and confuses reporting tools.
+> **Summary** — A Django field is a Python class whose `db_type()` returns a SQL type string. Pick the narrowest field that fits — `CharField(max_length=50)` is not just documentation, it's `VARCHAR(50)` in the DB. The wrong field type bleeds storage, breaks indexes, and confuses reporting tools.
 
 ## Core field → SQL mapping (PostgreSQL)
 

@@ -4,7 +4,7 @@ tags: [foundations, constraints, integrity]
 
 # Constraints — Rules the Database Enforces
 
-> **TL;DR** — A constraint is a rule the database refuses to violate, no matter what application code does. The four you'll use constantly: **NOT NULL**, **UNIQUE**, **CHECK**, and **FOREIGN KEY**. In Django 5.x, declare them via `Meta.constraints` (preferred over the older `unique_together` / `index_together`, which are deprecated). Constraints belong in the database. Validators belong in forms. Both, ideally.
+> **Summary** — A constraint is a rule the database refuses to violate, no matter what application code does. The four you'll use constantly: **NOT NULL**, **UNIQUE**, **CHECK**, and **FOREIGN KEY**. In Django 5.x, declare them via `Meta.constraints` (preferred over the older `unique_together` / `index_together`, which are deprecated). Constraints belong in the database. Validators belong in forms. Both, ideally.
 
 ## Why constraints, not just app-level validation
 

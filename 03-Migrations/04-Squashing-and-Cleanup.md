@@ -4,7 +4,7 @@ tags: [migrations, maintenance]
 
 # Squashing & Cleanup
 
-> **TL;DR** — Migration files accumulate. Hundreds is fine; thousands becomes painful (slow CI, slow new-env setup, hard to follow history). **Squashing** merges a sequence of migrations into a single replacement file. Do it occasionally, never reflexively. Never squash a migration you might still need to roll back.
+> **Summary** — Migration files accumulate. Hundreds is fine; thousands becomes painful (slow CI, slow new-env setup, hard to follow history). **Squashing** merges a sequence of migrations into a single replacement file. Do it occasionally, never reflexively. Never squash a migration you might still need to roll back.
 
 ## When to squash
 

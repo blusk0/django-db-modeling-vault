@@ -4,7 +4,7 @@ tags: [moc, index]
 
 # Map of Content
 
-> **TL;DR** — The full vault index. Read top-to-bottom for a guided tour, or jump in by topic.
+> **Summary** — The full vault index. Read top-to-bottom for a guided tour, or jump in by topic.
 
 ## 1. Foundations — the RDBMS concepts the ORM hides
 - [[01-Foundations/00-Why-Modeling-Matters|0. Why modeling matters]]
@@ -46,6 +46,9 @@ tags: [moc, index]
 - [[05-Databases/03-SQL-Server-Caveats|3. SQL Server caveats]]
 - [[05-Databases/04-Choosing-a-Backend|4. Choosing a backend]]
 
+## 6. End-to-end example — the "just show me the code" page
+- [[06-End-to-End-Example/00-End-to-End-Example|0. Three models, a migration, and CRUD]]
+
 ## Presentation reading order
 
 For a 30-45 minute talk, walk:
@@ -56,3 +59,4 @@ For a 30-45 minute talk, walk:
 4. Migrations 0, 3, 5 (8 min — workflow + landmines)
 5. DAL 0 + 5 (5 min — the question and our answer)
 6. Databases 1 + 3 (5 min — Postgres love + SQL Server warnings)
+7. End-to-end example (5 min — closing demo / takeaway page)

@@ -4,7 +4,7 @@ tags: [dal, services]
 
 # Services Layer — Non-Trivial Writes Live Here
 
-> **TL;DR** — A "service" is a plain function (sometimes a class) that orchestrates a business operation. It takes domain inputs, possibly hits the DB, possibly calls external systems, and returns domain outputs. Popularized in the Django world by the [HackSoftware Django Styleguide](https://github.com/HackSoftware/Django-Styleguide). Services own transaction boundaries and side effects; they keep models and views thin.
+> **Summary** — A "service" is a plain function (sometimes a class) that orchestrates a business operation. It takes domain inputs, possibly hits the DB, possibly calls external systems, and returns domain outputs. Popularized in the Django world by the [HackSoftware Django Styleguide](https://github.com/HackSoftware/Django-Styleguide). Services own transaction boundaries and side effects; they keep models and views thin.
 
 ## The shape
 

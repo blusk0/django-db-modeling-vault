@@ -4,7 +4,7 @@ tags: [orm, relationships]
 
 # Relationships — `ForeignKey`, `OneToOneField`, `ManyToManyField`
 
-> **TL;DR** — Django gives you three relationship fields. `ForeignKey` is many-to-one (most common). `OneToOneField` is a strict 1:1 link with a unique constraint. `ManyToManyField` creates a join table you don't have to write (but should explicitly when you need extra columns on the relationship). `on_delete` is mandatory on `ForeignKey` and `OneToOneField`. Always set `related_name`.
+> **Summary** — Django gives you three relationship fields. `ForeignKey` is many-to-one (most common). `OneToOneField` is a strict 1:1 link with a unique constraint. `ManyToManyField` creates a join table you don't have to write (but should explicitly when you need extra columns on the relationship). `on_delete` is mandatory on `ForeignKey` and `OneToOneField`. Always set `related_name`.
 
 ## The three relationships, visually
 

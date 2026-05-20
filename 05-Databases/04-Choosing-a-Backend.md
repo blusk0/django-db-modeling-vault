@@ -4,7 +4,7 @@ tags: [databases, decision-guide]
 
 # Choosing a Backend
 
-> **TL;DR** — For new Django projects: **PostgreSQL.** Always. Unless an external constraint forces something else. SQLite for dev/test only. MySQL/MariaDB if the org is already invested. Oracle if dictated by the enterprise. SQL Server only when forced — and read [[03-SQL-Server-Caveats]] first.
+> **Summary** — For new Django projects: **PostgreSQL.** Always. Unless an external constraint forces something else. SQLite for dev/test only. MySQL/MariaDB if the org is already invested. Oracle if dictated by the enterprise. SQL Server only when forced — and read [[03-SQL-Server-Caveats]] first.
 
 ## The decision tree
 

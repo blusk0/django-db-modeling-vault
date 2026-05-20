@@ -4,7 +4,7 @@ tags: [migrations, overview]
 
 # How Migrations Actually Work
 
-> **TL;DR** — Django migrations are **Python files** that describe a sequence of schema operations. Django keeps track of "applied" migrations in a `django_migrations` table in your database. `makemigrations` *generates* files by diffing your models against the migration history; `migrate` *applies* those files to the database. The migration files **are** the source of truth for schema — not `models.py`, and not the live DB.
+> **Summary** — Django migrations are **Python files** that describe a sequence of schema operations. Django keeps track of "applied" migrations in a `django_migrations` table in your database. `makemigrations` *generates* files by diffing your models against the migration history; `migrate` *applies* those files to the database. The migration files **are** the source of truth for schema — not `models.py`, and not the live DB.
 
 ## The conceptual model
 

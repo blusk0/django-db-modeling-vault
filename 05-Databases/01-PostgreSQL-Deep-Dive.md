@@ -4,7 +4,7 @@ tags: [databases, postgresql]
 
 # PostgreSQL Deep Dive
 
-> **TL;DR** — PostgreSQL is the right default for Django. It has the richest type system of the supported backends (JSONB, arrays, ranges, geometry, citext), transactional DDL, mature MVCC, and the broadest selection of index types. Most of `django.contrib.postgres` exists because Postgres can do things the other backends can't. This note tours the features you'll lean on.
+> **Summary** — PostgreSQL is the right default for Django. It has the richest type system of the supported backends (JSONB, arrays, ranges, geometry, citext), transactional DDL, mature MVCC, and the broadest selection of index types. Most of `django.contrib.postgres` exists because Postgres can do things the other backends can't. This note tours the features you'll lean on.
 
 ## Why Postgres + Django is the default
 

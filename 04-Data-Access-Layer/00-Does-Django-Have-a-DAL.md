@@ -4,7 +4,7 @@ tags: [dal, architecture]
 
 # Does Django Even Have a Data Access Layer?
 
-> **TL;DR** — No, not in the formal "DAO pattern" sense. Django's ORM *is* the data access layer — every `Model` and `QuerySet` is part of it. But the framework is silent on **where business logic lives**, and the community has developed several conventions. This section walks through them and then commits to [[05-Team-Recommendation|one]].
+> **Summary** — No, not in the formal "DAO pattern" sense. Django's ORM *is* the data access layer — every `Model` and `QuerySet` is part of it. But the framework is silent on **where business logic lives**, and the community has developed several conventions. This section walks through them and then commits to [[05-Team-Recommendation|one]].
 
 ## The question every Django codebase eventually faces
 

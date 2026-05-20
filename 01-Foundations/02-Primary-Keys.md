@@ -4,7 +4,7 @@ tags: [foundations, keys]
 
 # Primary Keys
 
-> **TL;DR** — Every table needs a primary key. In Django, you get one automatically: a `BigAutoField` named `id`. Override only when you have a specific reason. **`BigAutoField` is the default for new projects** (since Django 3.2). Use **UUIDs** when external systems need opaque or distributed IDs; accept the cost (larger indexes, no insert locality). **Composite keys** are now first-class in Django 5.2 via `CompositePrimaryKey`, but still mostly avoided.
+> **Summary** — Every table needs a primary key. In Django, you get one automatically: a `BigAutoField` named `id`. Override only when you have a specific reason. **`BigAutoField` is the default for new projects** (since Django 3.2). Use **UUIDs** when external systems need opaque or distributed IDs; accept the cost (larger indexes, no insert locality). **Composite keys** are now first-class in Django 5.2 via `CompositePrimaryKey`, but still mostly avoided.
 
 ## What a primary key is and isn't
 
@@ -117,7 +117,77 @@ class OrderLine(models.Model):
 
 ## A note on `pk` in Django code
 
-In Django code, `instance.pk` always refers to the primary key, regardless of whether the field is named `id`, `uuid`, or something else. Prefer `obj.pk` in framework code; use the actual field name in domain code where the meaning is clearer.
+In Django code, `instance.pk` always refers to the primary key, regardless of whether the field is named `id`, `uuid`, or something else. It's not a column in the database — it's a Python-side alias that Django's model metaclass wires up to whichever field has `primary_key=True`. Reading, writing, and querying all work:
+
+```python
+book.pk            # read
+book.pk = 42       # write (same as setting the underlying PK field)
+Book.objects.filter(pk=42)
+Book.objects.values_list("pk", flat=True)
+Book.objects.order_by("pk")
+```
+
+### The single most common idiom: "is this saved?"
+
+`instance.pk is None` is the canonical check for whether a model instance has been persisted yet. Almost every meaningful `save()` override starts with it:
+
+```python
+class Title(models.Model):
+    ...
+
+    def save(self, *args, **kwargs):
+        is_new = self.pk is None
+        super().save(*args, **kwargs)
+        if is_new:
+            # post-creation logic that should only fire once
+            audit_log.write("title.created", self.pk)
+```
+
+This works because the PK is `None` until the database assigns it (or, for non-auto PKs, until you set it yourself).
+
+### Why `.pk` matters in reusable code — the rename gotcha
+
+If you ever override the PK field name, code that hard-codes `.id` breaks. Code that uses `.pk` keeps working.
+
+```python
+class Country(models.Model):
+    iso = models.CharField(max_length=2, primary_key=True)
+    name = models.CharField(max_length=200)
+
+c = Country.objects.get(iso="US")
+c.id        # AttributeError — there is no `id` column on this model
+c.iso       # "US"
+c.pk        # "US" — works, because it's an alias for whatever is the PK
+```
+
+So any framework-level code — admin actions, DRF mixins, custom manager helpers, decorators, signal receivers, generic utilities — should reach for `.pk`. It's the **only** way to write code that's PK-name-agnostic.
+
+```python
+# Reusable across any model:
+def reload(instance):
+    return type(instance).objects.get(pk=instance.pk)
+```
+
+### When to use the field name instead
+
+In domain code where the meaning of the identifier is part of the conversation, the field name reads better:
+
+```python
+# Better — the reader knows we're talking about an ISBN
+if edition.isbn == expected_isbn: ...
+
+# Worse — what is `.pk` here? Have to go look.
+if edition.pk == expected_isbn: ...
+```
+
+Rule of thumb: **`.pk` in reusable/framework code, the real field name in code that names the domain.**
+
+### Other `.pk` conveniences
+
+- **URL routing** — `reverse("title-detail", args=[obj.pk])` works regardless of PK type.
+- **Equality of model instances** — Django's default `__eq__` compares `pk` (and model class). Two instances with the same `pk` and same model are considered equal even if they were fetched in different queries.
+- **`pk` in `Meta`** — you can reference `"pk"` inside `Meta.indexes` and `Meta.constraints` (`fields=["pk"]`) and it resolves to the real PK column.
+- **Bulk operations** — `Model.objects.filter(pk__in=[...])` is the canonical "given these IDs, give me the rows" pattern. Faster than per-row `get(pk=...)`.
 
 ## See also
 

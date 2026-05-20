@@ -4,7 +4,7 @@ tags: [databases, postgresql, contrib]
 
 # `django.contrib.postgres` — Postgres-Only Features
 
-> **TL;DR** — `django.contrib.postgres` is a Django module that exists *because Postgres has features no other backend supports*. Add `"django.contrib.postgres"` to `INSTALLED_APPS` and you unlock `ArrayField`, `HStoreField`, `CITextField`, range fields, exclusion constraints, GIN/GiST/BRIN indexes, trigram similarity, and full-text search helpers. This note is the field-by-field reference.
+> **Summary** — `django.contrib.postgres` is a Django module that exists *because Postgres has features no other backend supports*. Add `"django.contrib.postgres"` to `INSTALLED_APPS` and you unlock `ArrayField`, `HStoreField`, `CITextField`, range fields, exclusion constraints, GIN/GiST/BRIN indexes, trigram similarity, and full-text search helpers. This note is the field-by-field reference.
 
 ## Setup
 

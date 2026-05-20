@@ -4,25 +4,25 @@ tags: [foundations, indexes, performance]
 
 # Indexes — Purpose, Cost, Best Practices
 
-> **TL;DR** — An index is a separate data structure (almost always a **B-tree**) that lets the database find rows by a column's value **without scanning the whole table**. Indexes make reads fast and writes slower; they consume disk and memory. Add them deliberately — for columns you filter, join, or order on at scale. Django auto-indexes PKs and FK columns; everything else is on you.
+> **Summary** — An index is a separate data structure (almost always a **B-tree**) that lets the database find rows by a column's value **without scanning the whole table**. Indexes make reads fast and writes slower; they consume disk and memory. Add them deliberately — for columns you filter, join, or order on at scale. Django auto-indexes PKs and FK columns; everything else is on you.
 
 ## What an index actually is
 
-Think of an index as the alphabetical thumb-tab on the side of a dictionary. Without it, finding "tachyon" means starting at "aardvark" and reading every entry. With it, you jump to the `T` tab in three operations.
+An index is a **separate, sorted lookup** the database keeps alongside your main table. It stores a copy of the indexed column's values in sorted order, and each value points to where the matching row lives in the main table. When you query by that column, the database searches this small, sorted lookup instead of reading every row of the main table.
 
-In a B-tree, "three operations" is `log₂(N)`. For a billion-row table, that's about 30 page reads instead of a billion.
+The everyday parallel is the **index at the back of a textbook**. To find "mitochondria," you don't read every page — you look it up in the alphabetical index at the back, which tells you to flip to page 287. Same idea: a small sorted thing that points into a big unsorted thing.
 
-```mermaid
-flowchart TD
-    A["B-tree root"] --> B["..."]
-    A --> C["k < 'm'"]
-    A --> D["k >= 'm'"]
-    C --> E["k='alice'"]
-    C --> F["k='dan'"]
-    D --> G["k='maya'"]
-    D --> H["k='zane'"]
-    G --> I["row pointer → heap"]
-```
+The data structure most databases use for this is called a **B-tree**. You don't need to know how it works internally to use it well — only this property:
+
+> **Doubling the table size only adds one more step to a lookup.** A table of one billion rows takes about 30 steps to find a value. Two billion rows takes 31.
+
+Without an index, the database has no choice but to compare every row to your query — what's called a **full table scan**. On a billion-row table, that means a billion comparisons instead of 30.
+
+A few terms you'll see in this section and beyond:
+
+- **Cardinality** — how many distinct values a column has. `email` has high cardinality (mostly unique). `is_active` has low cardinality (just `true`/`false`). Indexes help most on high-cardinality columns.
+- **Selectivity** — how much an index narrows the result set. A `WHERE id = 42` is highly selective (one row). A `WHERE is_active = true` is barely selective if 90% of rows match.
+- **Full table scan** — the database reading every row because no useful index exists. Fine on tiny tables, ruinous on large ones.
 
 ## The cost of every index
 
